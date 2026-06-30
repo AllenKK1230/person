@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>真正的铁饭碗，是一身硬本领</title>
+    <meta
+      name="description"
+      content="一个 90 后程序员，从考公三年到 AI 实践的重新开始。"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #10100f;
+        --panel: #191817;
+        --panel-soft: #22201d;
+        --text: #f5f0e8;
+        --muted: #b9b0a4;
+        --subtle: #81786c;
+        --line: rgba(245, 240, 232, 0.12);
+        --amber: #f2b94b;
+        --green: #7fb685;
+        --blue: #79a7d3;
+        --red: #d97967;
+        --ink: #0b0b0a;
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          linear-gradient(180deg, rgba(16, 16, 15, 0.72), var(--bg) 560px),
+          url("data:image/svg+xml,%3Csvg width='1600' height='1100' viewBox='0 0 1600 1100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 .16'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3ClinearGradient id='desk' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%23141311'/%3E%3Cstop offset='.47' stop-color='%23211c17'/%3E%3Cstop offset='1' stop-color='%230d1113'/%3E%3C/linearGradient%3E%3CradialGradient id='lamp' cx='.28' cy='.24' r='.42'%3E%3Cstop offset='0' stop-color='%23f2b94b' stop-opacity='.58'/%3E%3Cstop offset='.45' stop-color='%23d97967' stop-opacity='.15'/%3E%3Cstop offset='1' stop-color='%23000000' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='screen' cx='.76' cy='.36' r='.36'%3E%3Cstop offset='0' stop-color='%2379a7d3' stop-opacity='.36'/%3E%3Cstop offset='.55' stop-color='%237fb685' stop-opacity='.1'/%3E%3Cstop offset='1' stop-color='%23000000' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='1100' fill='url(%23desk)'/%3E%3Crect width='1600' height='1100' fill='url(%23lamp)'/%3E%3Crect width='1600' height='1100' fill='url(%23screen)'/%3E%3Cg opacity='.3' stroke='%23f5f0e8' stroke-width='1'%3E%3Cpath d='M1180 275h190v120h-190z' fill='none'/%3E%3Cpath d='M1205 305h92M1205 333h132M1205 361h68'/%3E%3Cpath d='M177 690c160-36 356-42 560-18 210 25 409 8 606-51' fill='none'/%3E%3C/g%3E%3Cg opacity='.18' fill='%23f5f0e8'%3E%3Ccircle cx='1125' cy='238' r='3'/%3E%3Ccircle cx='1384' cy='442' r='2'/%3E%3Ccircle cx='424' cy='282' r='2'/%3E%3Ccircle cx='666' cy='592' r='2'/%3E%3C/g%3E%3Crect width='1600' height='1100' filter='url(%23noise)' opacity='.45'/%3E%3C/svg%3E");
+        background-size: cover;
+        background-attachment: fixed;
+        color: var(--text);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+        letter-spacing: 0;
+        line-height: 1.7;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(245, 240, 232, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(245, 240, 232, 0.035) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: linear-gradient(to bottom, black, transparent 78%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(245, 240, 232, 0.08);
+        background: rgba(16, 16, 15, 0.78);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav {
+        width: min(1160px, calc(100% - 36px));
+        height: 64px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--amber);
+        font-size: 15px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .nav-links a {
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      main {
+        position: relative;
+      }
+
+      .section {
+        width: min(1160px, calc(100% - 36px));
+        margin: 0 auto;
+        padding: 82px 0;
+      }
+
+      .hero {
+        width: min(1160px, calc(100% - 36px));
+        margin: 0 auto;
+        padding: 62px 0 38px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(340px, 0.78fr);
+        gap: 42px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        margin: 0 0 20px;
+        color: var(--amber);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: var(--amber);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 780px;
+        margin-bottom: 22px;
+        font-size: clamp(44px, 6.4vw, 78px);
+        line-height: 1.08;
+        font-weight: 900;
+        letter-spacing: 0;
+        text-wrap: balance;
+      }
+
+      .hero-subtitle {
+        max-width: 680px;
+        margin-bottom: 22px;
+        color: var(--muted);
+        font-size: clamp(18px, 2.2vw, 24px);
+        line-height: 1.65;
+      }
+
+      .hero-quote {
+        max-width: 620px;
+        margin-bottom: 28px;
+        padding-left: 18px;
+        border-left: 3px solid var(--amber);
+        color: var(--text);
+        font-size: 18px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .tag {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 7px 12px;
+        background: rgba(25, 24, 23, 0.74);
+        color: var(--muted);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .hero-panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(25, 24, 23, 0.82);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .panel-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 52px;
+        padding: 0 16px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .window-dots {
+        display: flex;
+        gap: 7px;
+      }
+
+      .window-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--subtle);
+      }
+
+      .window-dots span:nth-child(1) {
+        background: var(--red);
+      }
+
+      .window-dots span:nth-child(2) {
+        background: var(--amber);
+      }
+
+      .window-dots span:nth-child(3) {
+        background: var(--green);
+      }
+
+      .system-map {
+        padding: 22px;
+      }
+
+      .status-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .metric {
+        min-height: 88px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+        background: var(--panel-soft);
+      }
+
+      .metric strong {
+        display: block;
+        color: var(--text);
+        font-size: 25px;
+        line-height: 1.1;
+      }
+
+      .metric span {
+        color: var(--subtle);
+        font-size: 12px;
+      }
+
+      .routes {
+        position: relative;
+        min-height: 290px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 20px;
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, rgba(245, 240, 232, 0.04) 1px, transparent 1px),
+          linear-gradient(rgba(245, 240, 232, 0.04) 1px, transparent 1px),
+          rgba(16, 16, 15, 0.44);
+        background-size: 34px 34px;
+      }
+
+      .route-line {
+        position: absolute;
+        left: 58px;
+        right: 52px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--red), var(--amber), var(--green), var(--blue));
+        opacity: 0.72;
+      }
+
+      .route-line.one {
+        top: 83px;
+        transform: rotate(9deg);
+      }
+
+      .route-line.two {
+        top: 178px;
+        transform: rotate(-7deg);
+      }
+
+      .node {
+        position: absolute;
+        width: 116px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        background: rgba(25, 24, 23, 0.94);
+      }
+
+      .node small {
+        display: block;
+        color: var(--subtle);
+        font-size: 11px;
+      }
+
+      .node strong {
+        color: var(--text);
+        font-size: 15px;
+      }
+
+      .node.n1 {
+        top: 26px;
+        left: 18px;
+      }
+
+      .node.n2 {
+        top: 108px;
+        left: 42%;
+        transform: translateX(-50%);
+      }
+
+      .node.n3 {
+        top: 34px;
+        right: 18px;
+      }
+
+      .node.n4 {
+        bottom: 22px;
+        left: 62px;
+      }
+
+      .node.n5 {
+        right: 38px;
+        bottom: 34px;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(260px, 0.5fr);
+        gap: 34px;
+        align-items: end;
+        margin-bottom: 34px;
+      }
+
+      h2 {
+        margin-bottom: 12px;
+        font-size: clamp(30px, 4vw, 48px);
+        line-height: 1.15;
+      }
+
+      .section-lead {
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .note {
+        position: relative;
+        align-self: stretch;
+        min-height: 132px;
+        padding: 28px 26px 24px;
+        border: 1px solid rgba(242, 185, 75, 0.24);
+        border-radius: 8px;
+        background:
+          linear-gradient(135deg, rgba(242, 185, 75, 0.16), transparent 54%),
+          rgba(25, 24, 23, 0.74);
+        color: var(--text);
+        font-size: 17px;
+        line-height: 1.8;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+      }
+
+      .note::after {
+        content: "“";
+        position: absolute;
+        right: 22px;
+        bottom: -24px;
+        color: rgba(242, 185, 75, 0.18);
+        font-family: Georgia, serif;
+        font-size: 118px;
+        line-height: 1;
+        pointer-events: none;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(280px, 0.55fr);
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      .story-block,
+      .fact-list,
+      .timeline,
+      .why-grid article,
+      .action,
+      .belief,
+      .closing {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(25, 24, 23, 0.78);
+      }
+
+      .story-block {
+        padding: 28px;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .story-block p:last-child {
+        margin-bottom: 0;
+      }
+
+      .fact-list {
+        padding: 22px;
+      }
+
+      .fact {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .fact:first-child {
+        padding-top: 0;
+      }
+
+      .fact:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .fact span {
+        color: var(--subtle);
+      }
+
+      .fact strong {
+        color: var(--text);
+        text-align: right;
+      }
+
+      .timeline {
+        position: relative;
+        padding: 12px 30px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        top: 48px;
+        bottom: 48px;
+        left: 282px;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          rgba(242, 185, 75, 0.42) 12%,
+          rgba(121, 167, 211, 0.2) 50%,
+          rgba(127, 182, 133, 0.36) 88%,
+          transparent
+        );
+      }
+
+      .step {
+        position: relative;
+        display: grid;
+        grid-template-columns: 228px minmax(0, 1fr);
+        gap: 58px;
+        padding: 30px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .step:last-child {
+        border-bottom: 0;
+      }
+
+      .step::before {
+        content: "";
+        position: absolute;
+        top: 48px;
+        left: 247px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--amber);
+        border: 3px solid rgba(16, 16, 15, 0.96);
+        box-shadow:
+          0 0 0 8px rgba(242, 185, 75, 0.12),
+          0 0 24px rgba(242, 185, 75, 0.28);
+        z-index: 1;
+      }
+
+      .step time {
+        position: relative;
+        display: flex;
+        min-height: 76px;
+        width: 212px;
+        padding: 14px 16px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(245, 240, 232, 0.12);
+        border-radius: 8px;
+        background:
+          linear-gradient(135deg, rgba(242, 185, 75, 0.08), transparent 58%),
+          rgba(16, 16, 15, 0.56);
+        color: var(--muted);
+        font-size: 14px;
+        box-shadow: inset 0 1px 0 rgba(245, 240, 232, 0.04);
+      }
+
+      .step time::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: -40px;
+        width: 40px;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(242, 185, 75, 0.42), transparent);
+      }
+
+      .step time span {
+        display: inline;
+      }
+
+      .step time span:first-child {
+        color: var(--text);
+        font-weight: 800;
+      }
+
+      .step time .time-date {
+        margin-top: 0;
+        margin-left: 6px;
+        color: rgba(185, 176, 164, 0.74);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .step h3 {
+        margin-bottom: 8px;
+        font-size: 20px;
+      }
+
+      .step p {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .why-grid article {
+        min-height: 230px;
+        padding: 24px;
+      }
+
+      .number {
+        display: inline-grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        margin-bottom: 30px;
+        border-radius: 8px;
+        background: var(--text);
+        color: var(--ink);
+        font-weight: 800;
+      }
+
+      .why-grid h3 {
+        margin-bottom: 10px;
+        font-size: 21px;
+      }
+
+      .why-grid p {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .action {
+        min-height: 150px;
+        padding: 20px;
+      }
+
+      .action-icon {
+        width: 34px;
+        height: 34px;
+        margin-bottom: 18px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        background: rgba(127, 182, 133, 0.15);
+        color: var(--green);
+        font-weight: 800;
+      }
+
+      .action h3 {
+        margin-bottom: 8px;
+        font-size: 18px;
+      }
+
+      .action p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .beliefs {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 16px;
+        counter-reset: belief;
+      }
+
+      .belief {
+        position: relative;
+        min-height: 172px;
+        padding: 52px 26px 26px;
+        display: flex;
+        align-items: flex-end;
+        color: var(--text);
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1.45;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .belief::before {
+        counter-increment: belief;
+        content: "0" counter(belief);
+        position: absolute;
+        top: 22px;
+        left: 24px;
+        color: rgba(245, 240, 232, 0.52);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .belief::after {
+        content: "";
+        position: absolute;
+        inset: auto -22px -42px auto;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: rgba(245, 240, 232, 0.06);
+        z-index: -1;
+      }
+
+      .belief:nth-child(1) {
+        grid-column: span 4;
+        background:
+          linear-gradient(155deg, rgba(242, 185, 75, 0.2), transparent 62%),
+          rgba(25, 24, 23, 0.82);
+        border-color: rgba(242, 185, 75, 0.28);
+      }
+
+      .belief:nth-child(2) {
+        grid-column: span 8;
+        background:
+          linear-gradient(120deg, rgba(127, 182, 133, 0.18), transparent 54%),
+          rgba(25, 24, 23, 0.82);
+        border-color: rgba(127, 182, 133, 0.34);
+        font-size: 28px;
+      }
+
+      .belief:nth-child(3) {
+        grid-column: span 6;
+        background:
+          linear-gradient(145deg, rgba(121, 167, 211, 0.18), transparent 56%),
+          rgba(25, 24, 23, 0.82);
+        border-color: rgba(121, 167, 211, 0.32);
+      }
+
+      .belief:nth-child(4) {
+        grid-column: span 6;
+        background:
+          linear-gradient(145deg, rgba(245, 240, 232, 0.1), transparent 58%),
+          rgba(25, 24, 23, 0.82);
+      }
+
+      .belief:nth-child(5) {
+        grid-column: span 7;
+        min-height: 150px;
+        background:
+          linear-gradient(120deg, rgba(217, 121, 103, 0.18), transparent 54%),
+          rgba(25, 24, 23, 0.82);
+        border-color: rgba(217, 121, 103, 0.32);
+      }
+
+      .belief:nth-child(6) {
+        grid-column: span 5;
+        min-height: 150px;
+        background:
+          linear-gradient(140deg, rgba(242, 185, 75, 0.16), transparent 54%),
+          rgba(25, 24, 23, 0.82);
+      }
+
+      .closing {
+        padding: 34px;
+        background:
+          linear-gradient(135deg, rgba(242, 185, 75, 0.14), transparent 42%),
+          rgba(25, 24, 23, 0.82);
+      }
+
+      .closing h2 {
+        margin-bottom: 10px;
+      }
+
+      .closing > p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      footer {
+        width: min(1160px, calc(100% - 36px));
+        margin: 0 auto;
+        padding: 24px 0 42px;
+        color: var(--subtle);
+        font-size: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .nav {
+          height: auto;
+          padding: 14px 0;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .nav-links {
+          width: 100%;
+          overflow-x: auto;
+          padding-bottom: 2px;
+        }
+
+        .hero {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          padding-top: 54px;
+        }
+
+        .hero-panel {
+          max-width: 620px;
+        }
+
+        .section,
+        .hero,
+        .nav,
+        footer {
+          width: min(100% - 28px, 1160px);
+        }
+
+        .section {
+          padding: 64px 0;
+        }
+
+        .section-head,
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .why-grid,
+        .actions,
+        .beliefs {
+          grid-template-columns: 1fr;
+        }
+
+        .belief,
+        .belief:nth-child(1),
+        .belief:nth-child(2),
+        .belief:nth-child(3),
+        .belief:nth-child(4),
+        .belief:nth-child(5),
+        .belief:nth-child(6) {
+          grid-column: 1 / -1;
+          min-height: 132px;
+          font-size: 21px;
+        }
+
+      }
+
+      @media (max-width: 560px) {
+        body {
+          background-attachment: scroll;
+        }
+
+        h1 {
+          font-size: 38px;
+        }
+
+        .hero {
+          padding-top: 42px;
+          padding-bottom: 26px;
+        }
+
+        .hero-subtitle,
+        .hero-quote,
+        .story-block,
+        .section-lead {
+          font-size: 16px;
+        }
+
+        .hero-panel {
+          display: none;
+        }
+
+        .step {
+          grid-template-columns: 1fr;
+          gap: 14px;
+          padding-left: 34px;
+        }
+
+        .step::before {
+          left: -6px;
+          top: 42px;
+        }
+
+        .timeline::before {
+          left: 22px;
+          top: 48px;
+          bottom: 48px;
+        }
+
+        .step time {
+          width: min(212px, 100%);
+          min-height: 64px;
+        }
+
+        .step time::after {
+          display: none;
+        }
+
+        .timeline,
+        .story-block,
+        .closing {
+          padding: 22px;
+        }
+
+        .beliefs .belief {
+          font-size: 19px;
+        }
+
+        .note {
+          min-height: auto;
+          padding: 24px 20px 22px;
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="主导航">
+        <a class="brand" href="#top" aria-label="回到顶部">
+          <span class="brand-mark">AI</span>
+          <span>重新训练自己</span>
+        </a>
+        <div class="nav-links">
+          <a href="#about">关于我</a>
+          <a href="#exam">三年校准</a>
+          <a href="#ai">转向 AI</a>
+          <a href="#actions">当前行动</a>
+          <a href="#beliefs">我的信念</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">90 后程序员 / AI 工具实践者</p>
+          <h1 id="hero-title">真正的铁饭碗，是一身硬本领</h1>
+          <p class="hero-subtitle">
+            一个普通程序员，从兼职考公三年到投身 AI 实践的重新开始。
+            我不再把稳定寄托在某个外部身份上，而是把每一天用来训练自己。
+          </p>
+          <p class="hero-quote">
+            我曾经把三年时间押在考公上，如今我把每一天押在能力增长上。
+          </p>
+          <div class="tags" aria-label="身份标签">
+            <span class="tag">90 后程序员</span>
+            <span class="tag">AI 工具实践者</span>
+            <span class="tag">房贷供应者</span>
+            <span class="tag">正在重建自己的普通人</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="能力系统可视化面板">
+          <div class="panel-top">
+            <div class="window-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <div class="system-map">
+            <div class="status-row">
+              <div class="metric">
+                <strong>3 年</strong>
+                <span>一次昂贵的人生校准</span>
+              </div>
+              <div class="metric">
+                <strong>AI</strong>
+                <span>新的能力杠杆</span>
+              </div>
+              <div class="metric">
+                <strong>长期</strong>
+                <span>把安全感建在自己身上</span>
+              </div>
+            </div>
+            <div class="routes">
+              <span class="route-line one"></span>
+              <span class="route-line two"></span>
+              <div class="node n1">
+                <small>过去</small>
+                <strong>追求确定</strong>
+              </div>
+              <div class="node n2">
+                <small>代价</small>
+                <strong>封闭刷题</strong>
+              </div>
+              <div class="node n3">
+                <small>醒悟</small>
+                <strong>及时止损</strong>
+              </div>
+              <div class="node n4">
+                <small>现在</small>
+                <strong>AI 实践</strong>
+              </div>
+              <div class="node n5">
+                <small>目标</small>
+                <strong>硬本领</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="about">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">About</p>
+            <h2>我不是来包装自己的，我是在记录一次重新开始。</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <article class="story-block">
+            <p>
+              我是一个 90 后程序员，也是一名 AI 工具实践者。过去很长一段时间，
+              我以为自己最需要的是一条更确定的路，于是把大量业余时间投入到考公。
+            </p>
+            <p>
+              后来我才慢慢承认，考公不是不好，只是不适合我。我真正想要的不是
+              一个看起来稳定的身份，而是一种能持续解决问题、持续创造价值、
+              持续适应变化的能力。
+            </p>
+            <p>
+              现在我重新把注意力放回技术成长，学习 AI 编程、自动化提效、
+              个人知识管理和内容输出。房贷让我看见现实的重量，也提醒我：
+              时间不能再交给一条不适合自己的路。
+            </p>
+          </article>
+
+          <aside class="fact-list" aria-label="当前状态">
+            <div class="fact">
+              <span>身份</span>
+              <strong>程序员</strong>
+            </div>
+            <div class="fact">
+              <span>方向</span>
+              <strong>AI 工具实践</strong>
+            </div>
+            <div class="fact">
+              <span>现实</span>
+              <strong>普通打工人，背着房贷</strong>
+            </div>
+            <div class="fact">
+              <span>关键词</span>
+              <strong>止损、重建、复利</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="exam">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Three Years</p>
+            <h2>那三年不是失败，是一次昂贵的人生校准。</h2>
+          </div>
+          <p class="note">
+            我不否定考公，也不把选择讲成对错。它只是帮我看清：
+            外部稳定和内在能力，不能混为一谈。
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="step">
+            <time>
+              <span>起点</span>
+              <span class="time-date">· 2023年5月</span>
+            </time>
+            <div>
+              <h3>以为考公等于稳定</h3>
+              <p>
+                那时我把稳定理解成一个确定的岗位，一个更少波动的身份，
+                以及一条看起来更安全的人生路线。
+              </p>
+            </div>
+          </article>
+          <article class="step">
+            <time>过程</time>
+            <div>
+              <h3>上班、刷题、封闭自己</h3>
+              <p>
+                生活慢慢被压缩成两件事：工作和备考。社交减少了，兴趣搁置了，
+                自己也越来越像一个只会向前硬撑的人。
+              </p>
+            </div>
+          </article>
+          <article class="step">
+            <time>代价</time>
+            <div>
+              <h3>最贵的是注意力</h3>
+              <p>
+                三年过去，我失去的不只是时间，还有探索其他可能性的勇气。
+                普通人最稀缺的资源，往往不是钱，而是持续投注的注意力。
+              </p>
+            </div>
+          </article>
+          <article class="step">
+            <time>醒悟</time>
+            <div>
+              <h3>承认这条路不适合我</h3>
+              <p>
+                真正的转折不是某一天突然热血，而是终于愿意诚实面对：
+                我并不想把未来完全交给一个外部身份。
+              </p>
+            </div>
+          </article>
+          <article class="step">
+            <time>
+              <span>止损</span>
+              <span class="time-date">· 2026年6月</span>
+            </time>
+            <div>
+              <h3>重新掌舵</h3>
+              <p>
+                及时止损不是放弃，而是把方向盘拿回来。我开始重新训练自己，
+                把安全感一点点建在可迁移、可复利的能力上。
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="ai">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Why AI</p>
+            <h2>我选择 AI，不是追风口，是重建自己的工作方式。</h2>
+          </div>
+        </div>
+
+        <div class="why-grid">
+          <article>
+            <span class="number">1</span>
+            <h3>它放大个人能力</h3>
+            <p>
+              对普通程序员来说，AI 可以把查资料、写代码、做验证、整理文档的链路变短，
+              让一个人更快完成原本需要反复切换的工作。
+            </p>
+          </article>
+          <article>
+            <span class="number">2</span>
+            <h3>它逼我重新学习</h3>
+            <p>
+              真正用好 AI，不是会问几个问题，而是重新理解问题拆解、上下文组织、
+              结果验证和持续迭代。
+            </p>
+          </article>
+          <article>
+            <span class="number">3</span>
+            <h3>它给普通人新的杠杆</h3>
+            <p>
+              我无法控制时代变化，但我可以训练自己使用新工具，把有限时间投向更高密度的产出。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="actions">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Doing</p>
+            <h2>现在，我把行动拆成每天能推进的一小块。</h2>
+          </div>
+        </div>
+
+        <div class="actions">
+          <article class="action">
+            <span class="action-icon">01</span>
+            <h3>学习 AI 编程工具</h3>
+            <p>把提示词、上下文、代码审查和自动化验证变成日常习惯。</p>
+          </article>
+          <article class="action">
+            <span class="action-icon">02</span>
+            <h3>用 AI 辅助开发</h3>
+            <p>从需求梳理到实现落地，把 AI 当作能一起推敲的开发伙伴。</p>
+          </article>
+          <article class="action">
+            <span class="action-icon">03</span>
+            <h3>建立个人知识库</h3>
+            <p>把学过、踩过、验证过的内容沉淀下来，减少重复消耗。</p>
+          </article>
+          <article class="action">
+            <span class="action-icon">04</span>
+            <h3>练习自动化工作流</h3>
+            <p>把机械重复的事情交给工具，把注意力留给判断和创造。</p>
+          </article>
+          <article class="action">
+            <span class="action-icon">05</span>
+            <h3>输出技术内容</h3>
+            <p>用写作倒逼理解，把模糊经验整理成别人也能看懂的表达。</p>
+          </article>
+          <article class="action">
+            <span class="action-icon">06</span>
+            <h3>打磨个人项目</h3>
+            <p>不只学概念，也做可展示、可复盘、可持续迭代的小作品。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="beliefs">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Beliefs</p>
+            <h2>我现在相信这些朴素但管用的事。</h2>
+          </div>
+        </div>
+
+        <div class="beliefs">
+          <div class="belief">稳定不是等来的，是练出来的。</div>
+          <div class="belief">真正的铁饭碗，是持续解决问题的能力。</div>
+          <div class="belief">及时止损，不是放弃，是重新掌舵。</div>
+          <div class="belief">普通人最大的资产，是注意力。</div>
+          <div class="belief">AI 不是替我努力，而是放大我的努力。</div>
+          <div class="belief">我不再寻找安全感，我开始建设安全感。</div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="closing-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Restart</p>
+          </div>
+        </div>
+        <div class="closing">
+          <h2 id="closing-title">这不是逆袭故事，只是一个普通人重新开始的记录。</h2>
+          <p>
+            如果你也正在重新寻找方向，欢迎一起交流、实践、成长。
+            我们都可以慢一点，但别再把注意力交给不属于自己的路。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Built for a personal restart. Keep learning, keep shipping.</span>
+    </footer>
+  </body>
+</html>
